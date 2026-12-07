@@ -1,0 +1,9 @@
+{
+  "name": "hidden-hands",
+  "version": "1.0.0",
+  "description": "Online imposter card game for friends",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "ws": "^8.18.0" }
+}
