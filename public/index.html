@@ -3,18 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>Hidden Hands — Party Deduction Game</title>
+<title>Hidden Hands</title>
 <style>
 :root {
   --bg: #0f0d1a;
-  --bg-grad: radial-gradient(circle at 50% 0%, #241b4b 0%, #0f0d1a 70%);
-  --card: rgba(28, 24, 48, 0.88);
-  --card-border: rgba(255, 255, 255, 0.09);
+  --bg-grad: radial-gradient(circle at 50% 0%, #241b4b 0%, #0f0d1a 72%);
+  --card: rgba(28, 24, 48, 0.9);
+  --border: rgba(255, 255, 255, 0.1);
   --fg: #f5f3ff;
-  --mut: #9e96b8;
+  --mut: #a39bc0;
   --ac: #7c5cff;
-  --ac-glow: rgba(124, 92, 255, 0.45);
-  --ac2: #ff4d8d;
+  --ac-glow: rgba(124, 92, 255, 0.42);
   --ok: #2dd47c;
   --bad: #ff5757;
   --gold: #fbbf24;
@@ -31,16 +30,10 @@ body {
   color: var(--fg);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   padding: env(safe-area-inset-top, 12px) 14px env(safe-area-inset-bottom, 20px);
-  overflow-x: hidden;
 }
 
-main {
-  max-width: 480px;
-  margin: 0 auto;
-  padding-top: 8px;
-}
+main { max-width: 480px; margin: 0 auto; }
 
-/* Header */
 .topbar {
   display: flex;
   align-items: center;
@@ -54,56 +47,29 @@ main {
   cursor: pointer;
   user-select: none;
 }
-.logo-icon {
-  font-size: 2rem;
-  filter: drop-shadow(0 4px 12px var(--ac-glow));
-  animation: float 3.2s ease-in-out infinite;
-}
-.logo h1 {
-  margin: 0;
-  font-size: 1.45rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  background: linear-gradient(135deg, #fff 20%, #b8a6ff 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-.pill-btn {
-  background: rgba(255,255,255,0.08);
-  border: 1px solid var(--card-border);
+.logo span { font-size: 1.9rem; }
+.logo h1 { margin: 0; font-size: 1.4rem; font-weight: 800; }
+
+.pill {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border);
   color: var(--fg);
   border-radius: 999px;
   padding: 7px 12px;
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.15s ease, background 0.15s ease;
 }
-.pill-btn:active { transform: scale(0.94); }
 
-/* Cards / Panels */
 .panel {
   background: var(--card);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--card-border);
+  border: 1px solid var(--border);
   border-radius: 20px;
   padding: 18px;
   margin-bottom: 14px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-  animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
 
-.section-title {
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--mut);
-  font-weight: 700;
-  margin: 0 0 10px;
-}
-
-/* Inputs & Buttons */
 label {
   display: block;
   font-size: 0.85rem;
@@ -111,48 +77,37 @@ label {
   color: var(--mut);
   margin: 12px 0 6px;
 }
+
 input, select {
   width: 100%;
-  padding: 13px 14px;
+  padding: 12px 14px;
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(12, 10, 24, 0.75);
+  background: rgba(12, 10, 24, 0.8);
   color: var(--fg);
   font-size: 1rem;
   outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
 }
-input:focus, select:focus {
-  border-color: var(--ac);
-  box-shadow: 0 0 0 3px var(--ac-glow);
-}
+input:focus, select:focus { border-color: var(--ac); }
 
 .btn {
   width: 100%;
   border: 0;
   border-radius: 14px;
-  padding: 14px 18px;
+  padding: 13px 16px;
   font-size: 1rem;
   font-weight: 700;
   color: #fff;
   background: linear-gradient(135deg, var(--ac), #5b3be0);
-  box-shadow: 0 6px 20px var(--ac-glow);
+  box-shadow: 0 6px 18px var(--ac-glow);
   cursor: pointer;
   margin-top: 10px;
-  transition: transform 0.14s ease, filter 0.14s ease, opacity 0.2s;
 }
-.btn:hover:not(:disabled) { filter: brightness(1.08); }
-.btn:active:not(:disabled) { transform: scale(0.97); }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
-
-.btn-secondary {
+.btn-sec {
   background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--border);
   box-shadow: none;
-}
-.btn-danger {
-  background: linear-gradient(135deg, var(--bad), #c92a2a);
-  box-shadow: 0 6px 20px rgba(255, 87, 87, 0.35);
 }
 .btn-sm {
   width: auto;
@@ -162,72 +117,45 @@ input:focus, select:focus {
   margin: 4px 5px 0 0;
 }
 
-/* Avatar Grid */
-.avatar-grid {
+.avatars {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 8px;
   margin-top: 6px;
 }
-.av-opt {
+.av-btn {
   aspect-ratio: 1;
   border-radius: 14px;
   border: 2px solid transparent;
   background: rgba(255, 255, 255, 0.05);
-  font-size: 1.65rem;
+  font-size: 1.6rem;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
-.av-opt:active { transform: scale(0.9); }
-.av-opt.active {
+.av-btn.active {
   border-color: var(--ac);
   background: rgba(124, 92, 255, 0.22);
-  transform: scale(1.06);
 }
 
-/* Join row */
-.join-row {
-  display: flex;
-  gap: 8px;
-  margin-top: 8px;
-}
-.join-row input {
-  text-transform: uppercase;
-  font-family: monospace;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-.join-row .btn {
-  margin-top: 0;
-  width: auto;
-  white-space: nowrap;
-  padding: 0 20px;
-}
+.join-row { display: flex; gap: 8px; margin-top: 6px; }
+.join-row input { text-transform: uppercase; font-family: monospace; font-weight: 700; }
+.join-row .btn { margin-top: 0; width: auto; white-space: nowrap; }
 
-/* Room Badge */
 .room-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(12, 10, 24, 0.65);
-  border: 1px solid var(--card-border);
-  padding: 10px 14px;
+  background: rgba(12, 10, 24, 0.7);
+  border: 1px solid var(--border);
   border-radius: 14px;
+  padding: 10px 14px;
   margin-bottom: 12px;
 }
-.room-code {
-  font-family: monospace;
-  font-size: 1.15rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  color: var(--gold);
-}
+.room-code { font-family: monospace; font-size: 1.15rem; font-weight: 800; color: var(--gold); }
 
-/* Player List */
-.player-row {
+.p-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -235,123 +163,400 @@ input:focus, select:focus {
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.03);
   margin-bottom: 6px;
-  animation: popIn 0.25s ease;
 }
-.player-left {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 600;
-}
+.p-left { display: flex; align-items: center; gap: 10px; font-weight: 600; }
 .badge {
   font-size: 0.72rem;
   padding: 3px 8px;
   border-radius: 999px;
   font-weight: 700;
   background: rgba(124, 92, 255, 0.25);
-  color: #cbbcff;
+  color: #d2c6ff;
 }
 .badge.host { background: rgba(251, 191, 36, 0.2); color: var(--gold); }
-.badge.imp { background: rgba(255, 87, 87, 0.25); color: #ff9b9b; }
 
-/* 3D Flip Card */
-.card-stage {
-  perspective: 1000px;
-  margin: 6px 0 12px;
-}
-.flip-card {
+.stage { perspective: 1000px; margin: 6px 0 12px; }
+.flip {
   position: relative;
   width: 100%;
-  height: 220px;
+  height: 210px;
   transform-style: preserve-3d;
-  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
   cursor: pointer;
 }
-.flip-card.flipped { transform: rotateY(180deg); }
-.card-face {
+.flip.flipped { transform: rotateY(180deg); }
+.face {
   position: absolute;
   inset: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  border-radius: 22px;
+  border-radius: 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 18px;
   text-align: center;
   border: 2px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
 }
-.card-front {
-  background: linear-gradient(145deg, #271f4d, #16122b);
-}
-.card-back {
-  transform: rotateY(180deg);
-  background: linear-gradient(145deg, #1d2b44, #131b2e);
-}
-.card-back.is-imp {
-  background: linear-gradient(145deg, #471724, #240c14);
-  border-color: rgba(255, 87, 87, 0.5);
-}
-.card-back.is-decoy {
-  background: linear-gradient(145deg, #3c2a14, #1f160a);
-  border-color: rgba(251, 191, 36, 0.45);
-}
-.card-emo {
-  font-size: 4.4rem;
-  line-height: 1.1;
-  margin-bottom: 6px;
-  filter: drop-shadow(0 6px 14px rgba(0,0,0,0.4));
-}
-.card-title { font-size: 1.35rem; font-weight: 800; }
-.card-sub { font-size: 0.88rem; color: var(--mut); margin-top: 4px; }
+.front { background: linear-gradient(145deg, #271f4d, #16122b); }
+.back { transform: rotateY(180deg); background: linear-gradient(145deg, #1d2b44, #131b2e); }
+.back.imp { background: linear-gradient(145deg, #471724, #240c14); border-color: rgba(255, 87, 87, 0.5); }
+.back.decoy { background: linear-gradient(145deg, #3c2a14, #1f160a); border-color: rgba(251, 191, 36, 0.45); }
+.emo { font-size: 4.2rem; line-height: 1.1; margin-bottom: 6px; }
+.title { font-size: 1.3rem; font-weight: 800; }
+.sub { font-size: 0.86rem; color: var(--mut); margin-top: 4px; }
 
-/* Round Table */
-.table-wrap {
-  position: relative;
-  height: 300px;
-  margin: 6px auto;
-}
-.table-wood {
+.table { position: relative; height: 290px; margin: 6px auto; }
+.wood {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 44%;
-  height: 44%;
+  left: 50%; top: 50%;
+  width: 44%; height: 44%;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background: var(--wood);
   border: 4px solid #3a2310;
-  box-shadow: inset 0 4px 14px rgba(0,0,0,0.5), 0 10px 26px rgba(0,0,0,0.45);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.6rem;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
 }
 .seat {
   position: absolute;
   transform: translate(-50%, -50%);
   text-align: center;
-  width: 76px;
-  transition: transform 0.2s ease;
+  width: 74px;
 }
 .seat-av {
-  width: 52px;
-  height: 52px;
+  width: 50px; height: 50px;
   border-radius: 50%;
   background: #231e3d;
-  border: 3px solid rgba(255,255,255,0.16);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.7rem;
-  margin: 0 auto 4px;
-  box-shadow: 0 6px 14px rgba(0,0,0,0.4);
-  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  border: 3px solid rgba(255, 255, 255, 0.16);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.65rem;
+  margin: 0 auto 3px;
 }
-.seat-name {
-  font-size: 0.76rem;
+.seat.sel .seat-av { border-color: var(--bad); box-shadow: 0 0 12px rgba(255, 87, 87, 0.5); }
+.vote .seat { cursor: pointer; }
+.seat-name { font-size: 0.74rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.spot {
+  background: rgba(255, 87, 87, 0.15);
+  border: 2px solid var(--bad);
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  text-align: center;
   font-weight: 700;
-  white-space: nowrap;
-  overflow: hidden;
+}
+.boss { border: 2px dashed var(--ac); }
+.win { color: var(--ok); }
+.lose { color: var(--bad); }
+.toast {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #141122;
+  border: 1px solid var(--border);
+  color: #fff;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  z-index: 99;
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <div class="logo" onclick="tapTitle()">
+      <span>🫣</span>
+      <h1>Hidden Hands</h1>
+    </div>
+    <button class="pill" onclick="showHelp=!showHelp;render()">How to Play</button>
+  </div>
+  <div id="app"></div>
+</main>
+
+<script>
+var FACES = ["😀","😎","🤓","🥸","🤠","😺","🐸","👽","🤖","🦊"];
+var savedName = localStorage.getItem("hh_name") || "";
+var savedFace = localStorage.getItem("hh_face") || FACES[Math.floor(Math.random() * FACES.length)];
+
+var hashCode = (location.hash || "").slice(1).replace(/[^a-z0-9]/gi, "").toLowerCase();
+var screen = hashCode ? "room" : "menu";
+var code = hashCode || "";
+var face = savedFace;
+var name = savedName;
+var mode = "classic";
+var ws = null, V = null, sel = [], peek = false, err = "", msg = "", lastPh = "";
+var isBoss = false, taps = 0, tapTimer = null, toastMsg = "", showHelp = false;
+var rigChoice = "", spotTarget = "";
+
+function $(id) { return document.getElementById(id); }
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, function(c) {
+    return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+  });
+}
+function send(o) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(o)); }
+
+function toast(m) {
+  toastMsg = m;
+  render();
+  setTimeout(function() { if (toastMsg === m) { toastMsg = ""; render(); } }, 2200);
+}
+
+function tapTitle() {
+  taps++;
+  clearTimeout(tapTimer);
+  tapTimer = setTimeout(function() { taps = 0; }, 700);
+  if (taps >= 3) {
+    taps = 0;
+    isBoss = true;
+    send({ t: "unlock_boss" });
+    toast("👑 Creator Console unlocked");
+  }
+}
+
+function playSfx(kind) {
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    var ctx = new AC(), o = ctx.createOscillator(), g = ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    var now = ctx.currentTime;
+    if (kind === "buzz") {
+      o.type = "sawtooth";
+      o.frequency.setValueAtTime(135, now);
+      o.frequency.linearRampToValueAtTime(95, now + 0.35);
+      g.gain.setValueAtTime(0.14, now);
+      o.start(now); o.stop(now + 0.36);
+    } else if (kind === "siren") {
+      o.type = "sine";
+      o.frequency.setValueAtTime(520, now);
+      o.frequency.linearRampToValueAtTime(860, now + 0.25);
+      o.frequency.linearRampToValueAtTime(520, now + 0.5);
+      g.gain.setValueAtTime(0.13, now);
+      o.start(now); o.stop(now + 0.52);
+    } else if (kind === "crickets") {
+      o.type = "triangle";
+      o.frequency.setValueAtTime(2400, now);
+      g.gain.setValueAtTime(0.06, now);
+      o.start(now); o.stop(now + 0.12);
+    } else {
+      o.type = "square";
+      o.frequency.setValueAtTime(220, now);
+      o.frequency.exponentialRampToValueAtTime(110, now + 0.45);
+      g.gain.setValueAtTime(0.11, now);
+      o.start(now); o.stop(now + 0.46);
+    }
+  } catch (e) {}
+}
+
+function commitName(v) {
+  var raw = String(v || "").trim();
+  if (/#boss$/i.test(raw)) {
+    isBoss = true;
+    send({ t: "unlock_boss" });
+  }
+  name = raw.replace(/#boss$/i, "").trim().slice(0, 14);
+  localStorage.setItem("hh_name", name);
+  if (ws && ws.readyState === 1) {
+    send({ t: "name", name: raw || name });
+  }
+}
+
+function pickFace(f) {
+  face = f;
+  localStorage.setItem("hh_face", face);
+  render();
+}
+
+function randCode() {
+  var c = "r";
+  for (var i = 0; i < 5; i++) {
+    c += "abcdefghjkmnpqrstuvwxyz"[Math.floor(Math.random() * 23)];
+  }
+  return c;
+}
+
+function enterRoom(roomCode) {
+  var inp = $("nameInput");
+  if (inp) commitName(inp.value);
+  var cleanCode = String(roomCode || "").replace(/[^a-z0-9]/gi, "").toLowerCase();
+  if (!cleanCode) cleanCode = randCode();
+  code = cleanCode;
+  location.hash = code;
+  screen = "room";
+  err = "";
+  V = null;
+  render();
+  connect();
+}
+
+function leaveRoom() {
+  screen = "menu";
+  code = "";
+  location.hash = "";
+  V = null;
+  err = "";
+  if (ws) { try { ws.close(); } catch (e) {} ws = null; }
+  render();
+}
+
+function connect() {
+  if (ws) { try { ws.onclose = null; ws.close(); } catch (e) {} }
+  ws = new WebSocket((location.protocol === "https:" ? "wss://" : "ws://") + location.host);
+  ws.onopen = function() {
+    send({ t: "join", room: code, name: name, face: face });
+  };
+  ws.onmessage = function(e) {
+    var m = JSON.parse(e.data);
+    if (m.t === "error") { err = m.msg; V = null; render(); return; }
+    if (m.t === "boss") { isBoss = !!m.enabled; render(); return; }
+    if (m.t === "toast") { toast(m.msg); return; }
+    if (m.t === "sfx") { playSfx(m.sfx); toast("🔊 " + m.sfx.toUpperCase()); return; }
+    if (m.ph !== lastPh) { sel = []; peek = false; lastPh = m.ph; }
+    V = m;
+    render();
+  };
+  ws.onclose = function() {
+    if (screen === "room" && !err) {
+      V = null;
+      render();
+      setTimeout(function() { if (screen === "room" && !err) connect(); }, 2000);
+    }
+  };
+}
+
+setInterval(function() {
+  send({ t: "ping" });
+  var el = $("spotTimer");
+  if (el && V && V.spotlight && V.spotlight.until > Date.now()) {
+    el.textContent = Math.max(1, Math.ceil((V.spotlight.until - Date.now()) / 1000)) + "s";
+  }
+}, 1000);
+
+function tog(id) {
+  var k = sel.indexOf(id);
+  if (k >= 0) sel.splice(k, 1);
+  else sel.push(id);
+  render();
+}
+
+function table(isVote) {
+  var n = V.players.length;
+  var h = "<div class='table" + (isVote ? " vote" : "") + "'><div class='wood'>🧱</div>";
+  V.players.forEach(function(p, q) {
+    var a = q / n * 2 * Math.PI - Math.PI / 2;
+    var tag = p.xrayImp ? " 🕵️" : (p.xrayDecoy ? " 🎭" : "");
+    var picked = sel.indexOf(p.id) >= 0;
+    var clickAttr = (isVote && !V.locked) ? " onclick='tog(\"" + p.id + "\")'" : "";
+    h += "<div class='seat" + (picked ? " sel" : "") + "' style='left:" + (50 + 42 * Math.cos(a)) + "%;top:" + (50 + 42 * Math.sin(a)) + "%'" + clickAttr + ">";
+    h += "<div class='seat-av'>" + esc(p.face) + "</div>";
+    h += "<div class='seat-name'>" + esc(p.name) + tag + "</div></div>";
+  });
+  return h + "</div>";
+}
+
+function copyLink() {
+  try {
+    navigator.clipboard.writeText(location.href);
+    msg = "Invite link copied!";
+  } catch (e) {
+    msg = "Copy this link: " + location.href;
+  }
+  render();
+}
+
+function bossBox() {
+  if (!isBoss || !V) return "";
+  var h = "<div class='panel boss'><b>👑 Creator Console</b>";
+  h += "<div>";
+  h += "<button class='btn btn-sm' onclick='send({t:\"boss_sfx\",sfx:\"dramatic\"})'>🎬 Hit</button>";
+  h += "<button class='btn btn-sm' onclick='send({t:\"boss_sfx\",sfx:\"buzz\"})'>🚨 Lie Buzz</button>";
+  h += "<button class='btn btn-sm' onclick='send({t:\"boss_sfx\",sfx:\"siren\"})'>🚔 Raid</button>";
+  h += "<button class='btn btn-sm' onclick='send({t:\"boss_sfx\",sfx:\"crickets\"})'>🦗 Crickets</button>";
+  h += "</div>";
+  if (V.ph === "lobby") {
+    h += "<label>Rig next deal</label><select onchange='rigChoice=this.value;send({t:\"boss_rig\",rig:rigChoice||null})'>";
+    h += "<option value=''>Fair random deal</option>";
+    h += "<option value='all_imp'>Everyone is an Imposter!</option>";
+    h += V.players.map(function(p) {
+      return "<option value='force:" + p.id + "'>Force " + esc(p.name) + " to be Imposter</option>";
+    }).join("");
+    h += "</select>";
+  }
+  if (V.ph === "play") {
+    h += "<label>Interrogate (10s spotlight)</label><select onchange='spotTarget=this.value;send({t:\"boss_spot\",targetId:spotTarget||null})'>";
+    h += "<option value=''>None</option>";
+    h += V.players.map(function(p) {
+      return "<option value='" + p.id + "'>" + esc(p.name) + "</option>";
+    }).join("");
+    h += "</select>";
+    h += "<label>Flip role right now</label><div>" + V.players.map(function(p) {
+      return "<button class='btn btn-sm' onclick='send({t:\"boss_flip\",targetId:\"" + p.id + "\"})'>Flip " + esc(p.name) + "</button>";
+    }).join("") + "</div>";
+  }
+  return h + "</div>";
+}
+
+function render() {
+  var app = $("app");
+  var h = "";
+
+  if (showHelp) {
+    h += "<div class='panel'><b>How to Play</b>";
+    h += "<p class='sub'>1. Everyone joins the same room code on their own phone (3+ players to start).</p>";
+    h += "<p class='sub'>2. Tap your card to peek. Most players hold a secret item, while the <b>Imposter</b> has nothing and must bluff.</p>";
+    h += "<p class='sub'>3. Talk and ask questions without giving away your item directly.</p>";
+    h += "<p class='sub'>4. Vote together to catch the imposter(s).</p>";
+    h += "<button class='btn btn-sec' onclick='showHelp=false;render()'>Got it</button></div>";
+    app.innerHTML = h;
+    return;
+  }
+
+  if (screen === "menu") {
+    h += "<div class='panel'>";
+    h += "<label for='nameInput'>Your Name</label>";
+    h += "<input id='nameInput' type='text' maxlength='22' placeholder='Enter your name' value='" + esc(name) + "' onblur='commitName(this.value)' onkeydown='if(event.key===\"Enter\"){this.blur();}'>";
+    h += "<label>Choose Avatar</label><div class='avatars'>";
+    FACES.forEach(function(f) {
+      h += "<button type='button' class='av-btn" + (f === face ? " active" : "") + "' onclick='pickFace(\"" + f + "\")'>" + f + "</button>";
+    });
+    h += "</div>";
+    h += "<button class='btn' onclick='enterRoom(randCode())'>Create New Room</button>";
+    h += "<label for='joinCodeInput'>Join Existing Room</label>";
+    h += "<div class='join-row'>";
+    h += "<input id='joinCodeInput' type='text' maxlength='12' placeholder='ROOM CODE' onkeydown='if(event.key===\"Enter\"){enterRoom(this.value);}'>";
+    h += "<button class='btn btn-sec' onclick='enterRoom($(\"joinCodeInput\").value)'>Join</button>";
+    h += "</div></div>";
+    app.innerHTML = h;
+    return;
+  }
+
+  if (err) {
+    app.innerHTML = "<div class='panel'><b>Notice</b><p class='sub'>" + esc(err) + "</p><button class='btn' onclick='leaveRoom()'>Back to Menu</button></div>";
+    return;
+  }
+
+  if (!V) {
+    app.innerHTML = "<div class='panel'><b>Connecting to room " + esc(code.toUpperCase()) + "…</b><p class='sub'>Waking up the server if it was sleeping.</p><button class='btn btn-sec' onclick='leaveRoom()'>Cancel</button></div>";
+    return;
+  }
+
+  var host = V.host === V.you;
+
+  if (V.ph === "lobby") {
+    h += "<div class='room-bar'><div><div class='sub' style='margin:0'>ROOM CODE</div><div class='room-code'>" + esc(code.toUpperCase()) + "</div></div>";
+    h += "<div><button class='btn btn-sm' onclick='copyLink()'>Copy Link</button><button class='btn btn-sm btn-sec' onclick='leaveRoom()'>Leave</button></div></div>";
+    if (msg) h += "<div class='panel' style='padding:10px 14px'>" + esc(msg) + "</div>";
+
+    h += "<div class='panel'>";
+    h += "<label for='nameInput'>Your Name</label>";
+    h += "<input id='nameInput' type='text' maxlength='22' placeholder='Enter your name' value='" + esc(name) + "' onblur='commitName(this.value)' onkeydown='if(event.key===\"Enter\"){this.blur();}'>";
+    h += "<label>Players in Room (" + V.players.length + "/10)</label>";
+    V.players.forEach(function(p) {
+      var tag = p.xrayImp ? " 🕵️" : (p.xrayDecoy ? " 🎭" : "");
+      h += "<div class='p-row'><div class='p-left'><span>" + esc(p.face) + "</span><span>" + esc(
